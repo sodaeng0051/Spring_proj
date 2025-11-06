@@ -1,39 +1,28 @@
 package com.example.hello.entity;
 
 import jakarta.persistence.*;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Size;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
 
-/**
- * @Entity : 클래스가 데이터베이스의 테이블과 매핑된다는 의미
- * @Table  : 매핑될 테이블 이름을 지정할 수 있음
- */
 @Entity
-@Table(name = "board")
+@Getter
+@Setter
+@NoArgsConstructor
 public class Board {
 
-    @Id // 기본 키 (Primary Key)
-    @GeneratedValue(strategy = GenerationType.IDENTITY) // 자동 증가 설정
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+    @NotBlank(message = "제목은 비워둘 수 없습니다.")
+    @Size(min = 2, max = 100, message = "제목은 2~100자 사이여야 합니다.")
     private String title;
 
-    @Column(columnDefinition = "TEXT")
+    @NotBlank(message = "내용은 반드시 입력해야 합니다.")
     private String content;
 
-    // JPA는 기본 생성자가 반드시 필요!
-    public Board() {}
-
-    public Board(String title, String content) {
-        this.title = title;
-        this.content = content;
-    }
-
-    // Getter / Setter
-    public Long getId() { return id; }
-    public void setId(Long id) { this.id = id; }
-
-    public String getTitle() { return title; }
-    public void setTitle(String title) { this.title = title; }
-
-    public String getContent() { return content; }
-    public void setContent(String content) { this.content = content; }
+    private String writer;
 }
