@@ -1,0 +1,104 @@
+<!--<!DOCTYPE html>-->
+<!--<html lang="ko">-->
+<!--<head>-->
+<!--    <meta charset="UTF-8" />-->
+<!--    <title>게시판 목록</title>-->
+<!--    <style>-->
+<!--        body { font-family: sans-serif; padding: 20px; }-->
+<!--        table { border-collapse: collapse; width: 100%; }-->
+<!--        th, td { border: 1px solid #ccc; padding: 8px; }-->
+<!--    </style>-->
+<!--</head>-->
+<!--<body>-->
+<!--<h1>📋 게시판 목록</h1>-->
+
+<!--<table id="boardTable">-->
+<!--    <thead>-->
+<!--    <tr>-->
+<!--        <th>ID</th>-->
+<!--        <th>제목</th>-->
+<!--        <th>내용</th>-->
+<!--    </tr>-->
+<!--    </thead>-->
+<!--    <tbody></tbody>-->
+<!--</table>-->
+
+<!--<h2>✏️ 새 글 작성</h2>-->
+<!--<input id="title" placeholder="제목" />-->
+<!--<input id="content" placeholder="내용" />-->
+<!--<button id="createBtn">등록</button>-->
+
+<!--<script src="script.js"></script>-->
+<!--</body>-->
+<!--</html>-->
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8" />
+    <title>게시판 목록</title>
+    <style>
+        body { font-family: sans-serif; padding: 20px; }
+        table { border-collapse: collapse; width: 100%; }
+        th, td { border: 1px solid #ccc; padding: 8px; }
+    </style>
+</head>
+<body>
+<h1>📋 게시판 목록</h1>
+
+<table id="boardTable">
+    <thead>
+    <tr>
+        <th>ID</th>
+        <th>제목</th>
+        <th>내용</th>
+    </tr>
+    </thead>
+    <tbody></tbody>
+</table>
+
+<h2>✏️ 새 글 작성</h2>
+<input id="title" placeholder="제목" />
+<input id="content" placeholder="내용" />
+<button id="createBtn">등록</button>
+
+<script>
+    // 📌 게시글 목록 불러오기
+    async function loadBoards() {
+      const res = await fetch('/api/boards');
+      const data = await res.json();
+
+      const tbody = document.querySelector('#boardTable tbody');
+      tbody.innerHTML = '';
+
+      data.forEach(board => {
+        const row = `
+          <tr>
+            <td>${board.id}</td>
+            <td>${board.title}</td>
+            <td>${board.content}</td>
+          </tr>`;
+        tbody.innerHTML += row;
+      });
+    }
+
+    // 📌 새 게시글 작성
+    document.getElementById('createBtn').addEventListener('click', async () => {
+      const title = document.getElementById('title').value;
+      const content = document.getElementById('content').value;
+
+      await fetch('/api/boards', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ title, content })
+      });
+
+      loadBoards(); // 새로고침 없이 즉시 반영
+    });
+
+    // 초기 실행
+    loadBoards();
+</script>
+
+</body>
+</html>
