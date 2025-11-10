@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>JWT 로그인 테스트</title>
+    <style>
+        body {
+          font-family: "Pretendard", sans-serif;
+          background: #f8f9fa;
+          padding: 50px;
+        }
+        h2 {
+          color: #333;
+        }
+        form {
+          background: white;
+          padding: 20px;
+          border-radius: 10px;
+          width: 300px;
+          box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+          margin-bottom: 20px;
+        }
+        input {
+          width: 100%;
+          margin: 8px 0;
+          padding: 10px;
+          border: 1px solid #ccc;
+          border-radius: 6px;
+        }
+        button {
+          width: 100%;
+          padding: 10px;
+          background-color: #007bff;
+          border: none;
+          color: white;
+          font-weight: bold;
+          border-radius: 6px;
+          cursor: pointer;
+        }
+        button:hover {
+          background-color: #0056b3;
+        }
+        #result {
+          white-space: pre-wrap;
+          font-size: 14px;
+          margin-top: 10px;
+          color: #333;
+        }
+    </style>
+</head>
+<body>
+<h2>회원가입</h2>
+<form id="registerForm">
+    <input type="email" id="regEmail" placeholder="이메일" required />
+    <input type="password" id="regPassword" placeholder="비밀번호" required />
+    <input type="text" id="regName" placeholder="이름" required />
+    <button type="submit">회원가입</button>
+</form>
+
+<h2>로그인</h2>
+<form id="loginForm">
+    <input type="email" id="loginEmail" placeholder="이메일" required />
+    <input type="password" id="loginPassword" placeholder="비밀번호" required />
+    <button type="submit">로그인</button>
+</form>
+
+<div id="result"></div>
+
+<script>
+    const resultBox = document.getElementById("result");
+
+    // ✅ 회원가입 요청
+    document.getElementById("registerForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const email = document.getElementById("regEmail").value;
+      const password = document.getElementById("regPassword").value;
+      const name = document.getElementById("regName").value;
+
+      const res = await fetch(`/api/user/register?email=${email}&password=${password}&name=${name}`, {
+        method: "POST"
+      });
+
+      const text = await res.text();
+      resultBox.textContent = "회원가입 결과: " + text;
+    });
+
+    // ✅ 로그인 요청
+    document.getElementById("loginForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const email = document.getElementById("loginEmail").value;
+      const password = document.getElementById("loginPassword").value;
+
+      const res = await fetch(`/api/user/login?email=${email}&password=${password}`, {
+        method: "POST"
+      });
+
+      const token = await res.text();
+      resultBox.textContent = "로그인 성공!\n\n발급된 JWT 토큰:\n" + token;
+      localStorage.setItem("jwt", token); // ✅ JWT를 브라우저에 저장
+    });
+</script>
+</body>
+</html>
