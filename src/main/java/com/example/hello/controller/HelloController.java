@@ -7,7 +7,12 @@ import org.springframework.web.bind.annotation.GetMapping;
 public class HelloController {
 
     @GetMapping("/")
-    public String redirectToLoginPage() {
-        return "redirect:/login.html";
+    public String loginPage() {
+        return "login";   // templates/login.html
+    }
+
+    @GetMapping("/upload")
+    public String showUploadPage() {
+        return "upload";  // templates/upload.html
     }
 }

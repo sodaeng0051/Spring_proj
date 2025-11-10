@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8" />
+    <title>파일 업로드 테스트</title>
+    <style>
+        body {
+          font-family: 'Noto Sans KR', sans-serif;
+          margin: 40px;
+          background: #f9f9f9;
+        }
+        .container {
+          background: white;
+          padding: 30px;
+          border-radius: 10px;
+          width: 400px;
+          box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        h2 { text-align: center; }
+        input[type="file"] {
+          width: 100%;
+          padding: 8px;
+          margin: 10px 0;
+        }
+        button {
+          width: 100%;
+          padding: 10px;
+          background-color: #4caf50;
+          color: white;
+          border: none;
+          border-radius: 6px;
+          cursor: pointer;
+          font-size: 16px;
+        }
+        pre {
+          background: #eee;
+          padding: 10px;
+          border-radius: 6px;
+          font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h2>📤 파일 업로드 테스트</h2>
+
+    <form id="uploadForm">
+        <input type="file" id="fileInput" name="file" required />
+        <button type="submit">업로드</button>
+    </form>
+
+    <h3>결과</h3>
+    <pre id="result">아직 업로드 전입니다.</pre>
+</div>
+
+<script>
+    const form = document.getElementById("uploadForm");
+    const resultBox = document.getElementById("result");
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+
+      const fileInput = document.getElementById("fileInput");
+      const file = fileInput.files[0];
+      if (!file) return alert("파일을 선택해주세요!");
+
+      const formData = new FormData();
+      formData.append("file", file);
+
+      try {
+        const response = await fetch("/api/files/upload", {
+          method: "POST",
+          body: formData
+        });
+        const data = await response.json();
+        resultBox.textContent = JSON.stringify(data, null, 2);
+      } catch (error) {
+        resultBox.textContent = "업로드 실패 ❌";
+      }
+    });
+</script>
+</body>
+</html>
