@@ -2,7 +2,6 @@ package com.example.hello.controller;
 
 import com.example.hello.entity.Board;
 import com.example.hello.repository.BoardRepository;
-import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -33,16 +32,22 @@ public class BoardController {
                 .orElseThrow(() -> new RuntimeException("게시글을 찾을 수 없습니다."));
     }
 
-    // ✅ 등록 (유효성 검사)
+    // ✅ 등록
     @PostMapping
-    public ResponseEntity<Board> createBoard(@Valid @RequestBody Board board) {
+    public ResponseEntity<Board> createBoard(@RequestBody Board board) {
+
+        // writer 값이 없을 경우 기본값 지정
+        if (board.getWriter() == null || board.getWriter().isBlank()) {
+            board.setWriter("익명");
+        }
+
         Board saved = boardRepository.save(board);
         return new ResponseEntity<>(saved, HttpStatus.CREATED);
     }
 
     // ✅ 수정
     @PutMapping("/{id}")
-    public ResponseEntity<Board> updateBoard(@PathVariable Long id, @Valid @RequestBody Board boardDetails) {
+    public ResponseEntity<Board> updateBoard(@PathVariable Long id, @RequestBody Board boardDetails) {
         Board board = boardRepository.findById(id)
                 .orElseThrow(() -> new RuntimeException("수정할 게시글을 찾을 수 없습니다."));
 
