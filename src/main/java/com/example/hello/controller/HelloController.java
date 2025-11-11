@@ -1,20 +1,13 @@
 package com.example.hello.controller;
 
-import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RestController;
 
-@Controller
+@RestController
 public class HelloController {
 
-    @GetMapping("/")
-    public String loginPage() {
-        return "login";   // templates/login.html
+    @GetMapping("/hello")
+    public String hello() {
+        return "Hello from Spring Boot!";
     }
-
-    @GetMapping("/upload")
-    public String showUploadPage() {
-        return "upload";  // templates/upload.html
-    }
-
-
 }

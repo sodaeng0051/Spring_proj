@@ -33,7 +33,8 @@ public class SecurityConfig {
                         .requestMatchers(
                                 "/swagger-ui/**",
                                 "/v3/api-docs/**",
-                                "/api/auth/**"
+                                "/api/auth/**",
+                                "/", "/hello", "/upload"
                         ).permitAll()
                         // 나머지는 인증 필요 (JWT 붙을 예정)
                         .anyRequest().authenticated()

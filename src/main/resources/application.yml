@@ -1,19 +1,33 @@
+#spring:
+#  datasource:
+#    url: jdbc:mysql://localhost:3306/appdb?serverTimezone=UTC&characterEncoding=UTF-8
+#    username: appuser
+#    password: thwjd0510
+#
+#  jpa:
+#    hibernate:
+#      ddl-auto: update
+#    properties:
+#      hibernate:
+#        format_sql: true
+#    open-in-view: false
+#
+#server:
+#  port: 8081
+#
+#jwt:
+#  secret: ThisIsVeryLongSecretKeyForJwtTokenExample1234567890
+
 spring:
+  application:
+    name: hello-app
   datasource:
-    url: jdbc:mysql://localhost:3306/appdb?serverTimezone=UTC&characterEncoding=UTF-8
-    username: appuser
-    password: thwjd0510
-
+    url: jdbc:h2:mem:testdb
+    driverClassName: org.h2.Driver
+    username: sa
+    password:
   jpa:
+    database-platform: org.hibernate.dialect.H2Dialect
     hibernate:
-      ddl-auto: update
-    properties:
-      hibernate:
-        format_sql: true
-    open-in-view: false
-
-server:
-  port: 8081
-
-jwt:
-  secret: ThisIsVeryLongSecretKeyForJwtTokenExample1234567890
+      ddl-auto: create-drop
+    show-sql: false
